@@ -5,7 +5,7 @@
 <div class="container my-5">
     <h3 class="fw-bold mb-4"><i class="bi bi-bag me-2"></i>Giỏ Hàng Của Bạn</h3>
 
-    @if(session('success'))
+    <!-- @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show rounded-4 mb-4" role="alert">
             <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -17,7 +17,7 @@
             <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
-    @endif
+    @endif -->
 
     @if(session('cart') && count(session('cart')) > 0)
         <div class="row g-4">

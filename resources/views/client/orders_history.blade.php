@@ -4,12 +4,12 @@
 <div class="container py-4">
     <h3 class="fw-bold mb-4">📜 Lịch sử đơn hàng của bạn</h3>
 
-    @if(session('success'))
+    <!-- @if(session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         {{ session('success') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
-    @endif
+    @endif -->
 
     @if($orders->isEmpty())
     <div class="alert alert-info text-center py-4">

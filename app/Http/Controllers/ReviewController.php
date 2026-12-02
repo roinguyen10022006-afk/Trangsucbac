@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Review;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends Controller
 {
@@ -21,10 +22,13 @@ class ReviewController extends Controller
 
         $product = Product::findOrFail($productId);
 
+        /** @var \App\Models\User|null $user */
+        $user = Auth::user();
+
         Review::create([
             'product_id' => $product->id,
-            'user_id'    => auth()->id(), // Tự lấy ID nếu đã đăng nhập
-            'user_name'  => auth()->check() ? auth()->user()->name : ($request->user_name ?? 'Khách hàng'),
+            'user_id'    => $user?->id,
+            'user_name'  => $user ? $user->name : ($request->user_name ?? 'Khách hàng'),
             'rating'     => $request->rating,
             'comment'    => $request->comment,
         ]);
