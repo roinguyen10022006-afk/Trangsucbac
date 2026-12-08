@@ -101,6 +101,7 @@
         margin: 0 auto 12px auto;
         color: #334155;
     }
+    
 </style>
 
 <div class="container py-4">
@@ -131,37 +132,6 @@
         </div>
     </div>
 
-    <!-- 2. THANH CAM KẾT VÀ GIÁ TRỊ THƯƠNG HIỆU -->
-    <div class="row text-center g-4 mb-5">
-        <div class="col-6 col-md-3">
-            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
-                <div class="feature-icon-box">💎</div>
-                <h6 class="fw-bold mb-1">Bạc S925 Chuẩn</h6>
-                <small class="text-muted">Cam kết bạc 92.5% sáng bóng cao cấp</small>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
-                <div class="feature-icon-box">🚚</div>
-                <h6 class="fw-bold mb-1">Giao Hàng Toàn Quốc</h6>
-                <small class="text-muted">Kiểm tra hàng trước khi thanh toán</small>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
-                <div class="feature-icon-box">🎁</div>
-                <h6 class="fw-bold mb-1">Hộp Quà Sang Trọng</h6>
-                <small class="text-muted">Tặng kèm khăn lau bạc chuyên dụng</small>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
-                <div class="feature-icon-box">🔄</div>
-                <h6 class="fw-bold mb-1">Đổi Trả 7 Ngày</h6>
-                <small class="text-muted">Bảo hành làm sáng miễn phí trọn đời</small>
-            </div>
-        </div>
-    </div>
 
     <!-- 3. DANH MỤC SẢN PHẨM NỔI BẬT -->
     <div class="mb-5">
@@ -262,6 +232,54 @@
     </div>
 </div>
 
+<!-- ================= KHỐI SẢN PHẨM BÁN CHẠY (BEST SELLERS) ================= -->
+@if(isset($bestSellingProducts) && $bestSellingProducts->count() > 0)
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h3 class="fw-bold mb-0 text-uppercase fs-4">
+            <i class="bi bi-fire text-danger me-2"></i>Sản Phẩm Bán Chạy Nhất
+        </h3>
+        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2 fw-semibold">Hot Items</span>
+    </div>
+
+    <div class="row g-4">
+        @foreach($bestSellingProducts as $item)
+            @if($item->product)
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 product-card shadow-sm border-0">
+                    <div class="position-relative overflow-hidden">
+                        <span class="position-absolute top-0 start-0 m-2 badge bg-danger text-white rounded-pill px-2 py-1 shadow-sm">
+                            🔥 Đã bán {{ $item->total_sold }}
+                        </span>
+                        <img src="{{ $item->product->image ? asset('storage/' . $item->product->image) : asset('images/01.jpg') }}" 
+                             class="card-img-top p-3" 
+                             alt="{{ $item->product->name }}" 
+                             style="height: 220px; object-fit: cover;">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-light text-dark mb-2 align-self-start border">{{ $item->product->purity ?? 'Bạc S925' }}</span>
+                        <h6 class="card-title text-truncate fw-bold mb-1" title="{{ $item->product->name }}">{{ $item->product->name }}</h6>
+                        <p class="text-danger fw-bold mb-3 fs-6">{{ number_format($item->product->price) }} đ</p>
+                        
+                        <div class="mt-auto d-grid gap-2">
+                            <form action="{{ route('cart.add', $item->product->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-dark btn-sm w-100 rounded-pill">
+                                    <i class="bi bi-cart-plus me-1"></i> Thêm giỏ hàng
+                                </button>
+                            </form>
+                            <a href="{{ route('products.show', $item->product->id) }}" class="btn btn-outline-secondary btn-sm w-100 rounded-pill">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
+        @endforeach
+    </div>
+</div>
+@endif
+
+  
     <!-- 5. BANNER KHUYẾN MÃI & CÂU CHUYỆN THƯƠNG HIỆU -->
     <div class="bg-light p-4 p-md-5 rounded-4 border mb-5">
         <div class="row align-items-center">
@@ -271,6 +289,38 @@
             </div>
             <div class="col-md-5 text-md-end">
                 <a href="{{ route('register') }}" class="btn btn-silver-primary">Đăng Ký Thành Viên</a>
+            </div>
+        </div>
+    </div>
+
+      <!-- 2. THANH CAM KẾT VÀ GIÁ TRỊ THƯƠNG HIỆU -->
+    <div class="row text-center g-4 mb-5">
+        <div class="col-6 col-md-3">
+            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
+                <div class="feature-icon-box">💎</div>
+                <h6 class="fw-bold mb-1">Bạc S925 Chuẩn</h6>
+                <small class="text-muted">Cam kết bạc 92.5% sáng bóng cao cấp</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
+                <div class="feature-icon-box">🚚</div>
+                <h6 class="fw-bold mb-1">Giao Hàng Toàn Quốc</h6>
+                <small class="text-muted">Kiểm tra hàng trước khi thanh toán</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
+                <div class="feature-icon-box">🎁</div>
+                <h6 class="fw-bold mb-1">Hộp Quà Sang Trọng</h6>
+                <small class="text-muted">Tặng kèm khăn lau bạc chuyên dụng</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 border rounded-4 bg-white shadow-sm h-100">
+                <div class="feature-icon-box">🔄</div>
+                <h6 class="fw-bold mb-1">Đổi Trả 7 Ngày</h6>
+                <small class="text-muted">Bảo hành làm sáng miễn phí trọn đời</small>
             </div>
         </div>
     </div>

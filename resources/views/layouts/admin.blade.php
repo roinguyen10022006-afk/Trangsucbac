@@ -37,6 +37,15 @@
                             <span>Quản lý Đơn hàng</span>
                         </a>
                     </li>
+
+                    <!-- Menu Quản Lý Người Dùng -->
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" 
+       href="{{ route('admin.users.index') }}">
+        <i class="bi bi-people me-2"></i>
+        <span>Quản Lý Người Dùng</span>
+    </a>
+</li>
                     
                 </ul>
                 <form action="{{ route('logout') }}" method="POST" class="d-flex">

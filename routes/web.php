@@ -13,7 +13,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
-
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes - Silver Luxe (Website Trang Sức Bạc)
@@ -53,16 +53,21 @@ Route::middleware(['auth'])->group(function () {
 
 // 5. Nhóm Route Admin (Bảo vệ bởi Middleware 'auth' và 'checkAdmin')
 Route::middleware(['auth', 'checkAdmin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    
+    // ✅ 1. Dashboard: Gọi hàm dashboard() trong OrderController để tính Doanh thu
+    Route::get('/dashboard', [OrderController::class, 'dashboard'])->name('dashboard');
 
     // Quản lý Danh mục & Sản phẩm trang sức Admin
     Route::resource('categories', AdminCategoryController::class);
     Route::resource('products', AdminProductController::class);
 
-    // Quản lý Đơn hàng Admin (Nằm trực tiếp trong nhóm Admin)
+    // ✅ BỔ SUNG: Quản lý Người dùng Admin
+    Route::resource('users', AdminUserController::class);
+
+    // Quản lý Đơn hàng Admin
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
-    Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
+    
+    // ✅ 2. Đổi trạng thái: Hỗ trợ cả POST và PUT để tránh lỗi 405 MethodNotAllowed
+    Route::match(['post', 'put'], '/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
 });

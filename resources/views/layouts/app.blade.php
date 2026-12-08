@@ -19,11 +19,20 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
+                     <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.categories.index') }}">Danh Mục</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.products.index') }}">Sản Phẩm</a>
+                    </li>
+                        <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
+                            <i class="bi bi-cart-check me-2"></i>
+                            <span>Quản lý Đơn hàng</span>
+                        </a>
                     </li>
                 </ul>
                 <form action="{{ route('logout') }}" method="POST" class="d-flex">
